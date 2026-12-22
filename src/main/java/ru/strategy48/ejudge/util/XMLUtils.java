@@ -322,7 +322,7 @@ public class XMLUtils {
             }
 
             contest.addRun(new Run(runId, time, status, userId, problemId, score, status == Status.DQ));
-            if (status == Status.DQ && !config.disableDisqualified) {
+            if (status == Status.DQ) {
                 contest.disqualifyUser(userId);
             }
         }
