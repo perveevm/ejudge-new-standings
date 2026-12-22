@@ -314,7 +314,7 @@ public class XMLUtils {
                 problemId = Integer.parseInt(run.getAttribute("prob_id"));
             }
             if (!run.getAttribute("score").isEmpty()) {
-                if (status == Status.DQ) {
+                if (status == Status.DQ && !config.disableDisqualified) {
                     score = 0;
                 } else {
                     score = Integer.parseInt(run.getAttribute("score"));
@@ -322,7 +322,7 @@ public class XMLUtils {
             }
 
             contest.addRun(new Run(runId, time, status, userId, problemId, score, status == Status.DQ));
-            if (status == Status.DQ) {
+            if (status == Status.DQ && !config.disableDisqualified) {
                 contest.disqualifyUser(userId);
             }
         }
@@ -407,6 +407,9 @@ public class XMLUtils {
         }
         if (mainConfig.hasAttribute("disable_search") && mainConfig.getAttribute("disable_search").equals("true")) {
             config.disableSearch = true;
+        }
+        if (mainConfig.hasAttribute("ignore-disqualified") && mainConfig.getAttribute("ignore-disqualified").equals("true")) {
+            config.disableDisqualified = true;
         }
 
         if (mainConfig.hasAttribute("official")) {

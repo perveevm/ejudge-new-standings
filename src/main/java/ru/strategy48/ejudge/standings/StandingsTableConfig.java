@@ -14,6 +14,7 @@ public class StandingsTableConfig {
     public boolean ignoreUsersWithoutUserInfo = false;
     public boolean english = false;
     public boolean disableSearch = false;
+    public boolean disableDisqualified = false;
 
     public StandingsType standingsType = StandingsType.STANDARD;
 
